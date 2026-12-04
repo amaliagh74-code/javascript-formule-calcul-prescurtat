@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formule de calcul prescurtat - Clasa a VIII-a - TEST</title>
+<style>
+*{box-sizing:border-box} body{font-family:Arial,sans-serif;background:#FFF7ED;margin:0;color:#1F2937}
+header{background:#9A3412;color:white;padding:26px 16px;text-align:center}
+header h1{margin:0;font-size:27px} header p{margin:8px 0 0;opacity:.9}
+.container{max-width:900px;margin:auto;padding:16px}
+.card{background:white;border-radius:16px;padding:20px;margin:16px 0;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+h2{color:#9A3412;margin-top:0}
+.formula{background:#FFFBEB;border:2px dashed #F59E0B;border-radius:12px;padding:12px;text-align:center;font-size:20px;font-weight:bold;margin:8px 0}
+.ex{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:14px;margin:12px 0}
+.ex b{font-size:17px}
+input{padding:11px;border:2px solid #CBD5E1;border-radius:10px;font-size:16px;width:100%;margin-top:8px}
+button{background:#EA580C;color:white;border:0;padding:13px 20px;border-radius:999px;font-size:17px;cursor:pointer;font-weight:bold}
+button:hover{background:#C2410C}
+#rezultat{display:none;background:#F0FDF4;border:3px solid #16A34A;border-radius:16px;padding:20px;text-align:center;margin:16px 0}
+#notaFinala{font-size:48px;font-weight:bold;color:#16A34A;margin:5px 0}
+.corect{border-color:#16A34A!important;background:#F0FDF4}
+.gresit{border-color:#DC2626!important;background:#FEF2F2}
+.mic{font-size:14px;color:#666}
+.badge{display:inline-block;background:#FED7AA;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:bold}
+</style>
+</head>
+<body>
+<header>
+<h1>🧮 Formule de calcul prescurtat</h1>
+<p>Clasa a VIII-a • Test interactiv • 10 exerciții x 10 puncte = 100 puncte</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>📌 Formule ajutătoare</h2>
+<div class="formula">(a + b)² = a² + 2ab + b²</div>
+<div class="formula">(a - b)² = a² - 2ab + b²</div>
+<div class="formula">(a + b)(a - b) = a² - b²</div>
+<div class="formula">(a + b)³ = a³ + 3a²b + 3ab² + b³ &nbsp; | &nbsp; a³ + b³ = (a+b)(a² - ab + b²)</div>
+<p class="mic">Scrie fără spații și fără * . Exemplu: scrie x^2+4x+4 &nbsp; | &nbsp; Folosește ^ pentru putere.</p>
+</div>
+
+<div class="card">
+<h2>✍️ Rezolvă exercițiile</h2>
+
+<div class="ex"><b>1. (x + 2)² = ?</b> <span class="badge">10p</span><input id="q1" placeholder="ex: x^2+4x+4"></div>
+<div class="ex"><b>2. (x - 3)² = ?</b> <span class="badge">10p</span><input id="q2" placeholder="ex: x^2-6x+9"></div>
+<div class="ex"><b>3. (2x + 1)² = ?</b> <span class="badge">10p</span><input id="q3" placeholder="ex: 4x^2+4x+1"></div>
+<div class="ex"><b>4. (3x - 2)² = ?</b> <span class="badge">10p</span><input id="q4" placeholder="ex: 9x^2-12x+4"></div>
+<div class="ex"><b>5. (x + 5)(x - 5) = ?</b> <span class="badge">10p</span><input id="q5" placeholder="ex: x^2-25"></div>
+<div class="ex"><b>6. (2x + 3)(2x - 3) = ?</b> <span class="badge">10p</span><input id="q6" placeholder="ex: 4x^2-9"></div>
+<div class="ex"><b>7. (x + 4)² = ?</b> <span class="badge">10p</span><input id="q7" placeholder="ex: x^2+8x+16"></div>
+<div class="ex"><b>8. (5x - 1)(5x + 1) = ?</b> <span class="badge">10p</span><input id="q8" placeholder="ex: 25x^2-1"></div>
+<div class="ex"><b>9. (x - 7)² = ?</b> <span class="badge">10p</span><input id="q9" placeholder="ex: x^2-14x+49"></div>
+<div class="ex"><b>10. (x + 1)³ = ?</b> <span class="badge">10p</span><input id="q10" placeholder="ex: x^3+3x^2+3x+1"></div>
+
+<div style="text-align:center;margin-top:16px">
+<button onclick="calculeaza()">VEZI NOTA ✅</button>
+<button onclick="location.reload()" style="background:#64748B">Reîncepe 🔄</button>
+</div>
+</div>
+
+<div id="rezultat">
+<h2 style="margin:0">🎉 Rezultatul tău</h2>
+<div id="notaFinala">-</div>
+<p id="mesaj"></p>
+<p id="detalii" style="text-align:left"></p>
+</div>
+
+<div class="card" style="text-align:center">
+<p><b>Succes! 💪</b><br>Nu uita: întreabă-te mereu ce formă are: pătrat, cub sau diferență de pătrate?</p>
+</div>
+
+</div>
+
+<script>
+const raspunsuri = {
+q1:"x^2+4x+4",
+q2:"x^2-6x+9",
+q3:"4x^2+4x+1",
+q4:"9x^2-12x+4",
+q5:"x^2-25",
+q6:"4x^2-9",
+q7:"x^2+8x+16",
+q8:"25x^2-1",
+q9:"x^2-14x+49",
+q10:"x^3+3x^2+3x+1"
+};
+function curata(t){return t.toLowerCase().replaceAll(' ','').replaceAll('*','').replaceAll('²','^2').replaceAll('³','^3')}
+function calculeaza(){
+let punctaj=0, detalii="";
+for(let i=1;i<=10;i++){
+let id="q"+i;
+let input=document.getElementById(id);
+let val=curata(input.value);
+let ok = (val===raspunsuri[id]);
+if(ok){punctaj+=10; input.classList.add('corect'); input.classList.remove('gresit'); detalii+=`✅ Ex. ${i}: Corect - 10p<br>`;}
+else{input.classList.add('gresit'); input.classList.remove('corect'); detalii+=`❌ Ex. ${i}: Greșit - 0p | Corect era: ${raspunsuri[id]}<br>`;}
+}
+let nota = punctaj/10;
+document.getElementById('rezultat').style.display='block';
+document.getElementById('notaFinala').innerText = nota.toFixed(2) + "  (" + punctaj + "p)";
+document.getElementById('detalii').innerHTML = detalii;
+let mesaj = nota>=9 ? "EXCELENT! Ești super pregătit! 🌟" : nota>=7 ? "FOARTE BINE! Mai repetă puțin formulele. 👏" : nota>=5 ? "BINE! Mai exersează, poți mult mai mult! 💪" : "NU TE DESCURAJA! Recitește formulele și mai încearcă o dată. ❤️";
+document.getElementById('mesaj').innerHTML = "<b>"+mesaj+"</b>";
+document.getElementById('rezultat').scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>
